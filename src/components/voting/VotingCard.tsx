@@ -24,7 +24,7 @@ function getAvatarUrl(finalist: Finalist): string | null {
 function isLongContent(finalist: Finalist): boolean {
   return (
     finalist.display_name.length > 30 ||
-    (finalist.display_description?.length || 0) > 100
+    (finalist.display_description?.length || 0) > 50
   );
 }
 

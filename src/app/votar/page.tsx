@@ -58,7 +58,8 @@ export default async function VotarPage() {
               Inicia Sesión
             </h1>
             <p className="text-dark-400">
-              Debes iniciar sesión con Google para poder votar
+              Debes iniciar sesión para poder votar o puedes ir a la web externa
+              y votar ahí
             </p>
           </CardContent>
         </Card>

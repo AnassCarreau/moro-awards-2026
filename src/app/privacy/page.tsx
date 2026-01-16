@@ -12,6 +12,7 @@ import {
   Globe,
   UserX,
   CheckCircle2,
+  Mail,
 } from "lucide-react";
 
 export const metadata = {
@@ -41,7 +42,7 @@ export default function PrivacidadPage() {
                   Términos y Política de Privacidad
                 </CardTitle>
                 <p className="text-dark-400 text-sm mt-1">
-                  Última actualización: 5 de enero de 2026
+                  Última actualización: 16 de enero de 2026
                 </p>
               </div>
             </div>
@@ -136,8 +137,9 @@ export default function PrivacidadPage() {
                     <p className="text-sm text-red-300 m-0">
                       <strong>Consecuencias:</strong> Anularemos votos
                       sospechosos y descalificaremos nominaciones fraudulentas.
-                      Por eso usamos Google OAuth: para garantizar que cada
-                      persona vota una sola vez.
+                      Por eso usamos{" "}
+                      <strong>autenticación segura (Google o Email)</strong>:
+                      para garantizar que cada persona vota una sola vez.
                     </p>
                   </div>
                 </div>
@@ -155,35 +157,38 @@ export default function PrivacidadPage() {
 
               <div className="pl-11 space-y-4">
                 <p className="text-dark-300 leading-relaxed">
-                  Con <strong className="text-white">Google OAuth</strong>{" "}
-                  recopilamos únicamente:
+                  Dependiendo de cómo decidas identificarte, recopilamos:
                 </p>
 
                 <div className="grid gap-3">
+                  {/* Opción Google */}
                   <div className="flex items-start gap-3 p-3 bg-dark-800/50 rounded-lg border border-dark-700">
-                    <Eye className="w-5 h-5 text-gold-400 mt-0.5 flex-shrink-0" />
+                    <div className="mt-0.5 flex-shrink-0">
+                      <Globe className="w-5 h-5 text-gold-400" />
+                    </div>
                     <div>
-                      <strong className="text-white">Foto de perfil</strong>
-                      <p className="text-sm text-dark-400 mt-1 m-0">
-                        Solo se muestra en tu esquina superior derecha. No
-                        aparece vinculada a tus votos ni nominaciones en ningún
-                        lugar.
+                      <strong className="text-gold-400 block mb-1">
+                        Opción A: Google
+                      </strong>
+                      <p className="text-sm text-dark-400 m-0">
+                        Recibimos tu ID único de Google y tu foto de perfil
+                        (para mostrarla en la esquina).
                       </p>
                     </div>
                   </div>
 
+                  {/* Opción Email */}
                   <div className="flex items-start gap-3 p-3 bg-dark-800/50 rounded-lg border border-dark-700">
-                    <Database className="w-5 h-5 text-gold-400 mt-0.5 flex-shrink-0" />
+                    <div className="mt-0.5 flex-shrink-0">
+                      <Mail className="w-5 h-5 text-gold-400" />
+                    </div>
                     <div>
-                      <strong className="text-white">ID único de Google</strong>
-                      <p className="text-sm text-dark-400 mt-1 m-0">
-                        Usado EXCLUSIVAMENTE para{" "}
-                        <strong className="text-gold-400">
-                          evitar votos duplicados
-                        </strong>
-                        . Nunca se muestra públicamente. Las políticas de
-                        seguridad impiden que nadie acceda a la relación entre
-                        tu ID y tus votos.
+                      <strong className="text-gold-400 block mb-1">
+                        Opción B: Email (Magic Link)
+                      </strong>
+                      <p className="text-sm text-dark-400 m-0">
+                        Recibimos tu dirección de correo electrónico únicamente
+                        para enviarte el enlace de acceso seguro.
                       </p>
                     </div>
                   </div>
@@ -191,15 +196,14 @@ export default function PrivacidadPage() {
 
                 <div className="bg-blue-500/10 border-l-4 border-blue-400 rounded-lg p-4 mt-4">
                   <h3 className="text-blue-300 font-bold text-sm uppercase mb-2 m-0">
-                    Base Legal del Tratamiento (RGPD)
+                    Base Legal del Tratamiento
                   </h3>
                   <p className="text-dark-300 text-sm m-0">
-                    Tratamos tus datos con tu{" "}
-                    <strong className="text-white">
-                      consentimiento explícito
-                    </strong>{" "}
-                    al iniciar sesión (artículo 6.1.a del RGPD). Puedes retirar
-                    tu consentimiento contactándonos para eliminar tu cuenta.
+                    En ambos casos, usamos estos datos{" "}
+                    <strong className="text-white">EXCLUSIVAMENTE</strong> para
+                    evitar votos duplicados. Tu identidad nunca se vincula
+                    públicamente a tus votos. Puedes retirar tu consentimiento
+                    contactándonos para eliminar tu cuenta.
                   </p>
                 </div>
               </div>
@@ -277,8 +281,9 @@ export default function PrivacidadPage() {
                     ¿Cómo funciona la protección?
                   </h3>
                   <p className="text-dark-300 text-sm leading-relaxed m-0">
-                    <strong className="text-white">1.</strong> Google OAuth
-                    verifica tu identidad para evitar multicuentas.
+                    <strong className="text-white">1.</strong> La autenticación
+                    (Google o Email) verifica tu identidad para evitar
+                    multicuentas.
                     <br />
                     <strong className="text-white">2.</strong> Los datos se
                     almacenan con{" "}
@@ -337,10 +342,9 @@ export default function PrivacidadPage() {
                     <span className="text-green-400 font-bold text-xl">✓</span>
                     <p className="m-0">
                       <strong className="text-white">
-                        OAuth solo para seguridad:
+                        Autenticación solo para seguridad:
                       </strong>{" "}
-                      Tu cuenta de Google verifica que eres real, no rastrea tus
-                      votos.
+                      Tu cuenta verifica que eres real, no rastrea tus votos.
                     </p>
                   </div>
                 </div>
@@ -380,7 +384,7 @@ export default function PrivacidadPage() {
                     <div>
                       <strong className="text-white">Google LLC (OAuth)</strong>
                       <p className="text-sm text-dark-400 mt-1 m-0">
-                        Gestiona la autenticación. Política:{" "}
+                        Gestiona la autenticación social. Política:{" "}
                         <a
                           href="https://policies.google.com/privacy"
                           target="_blank"
@@ -397,11 +401,11 @@ export default function PrivacidadPage() {
                     <Database className="w-5 h-5 text-gold-400 mt-0.5 flex-shrink-0" />
                     <div>
                       <strong className="text-white">
-                        Supabase Inc. (Base de Datos)
+                        Supabase Inc. (Base de Datos y Auth)
                       </strong>
                       <p className="text-sm text-dark-400 mt-1 m-0">
-                        Almacena datos en servidores de la UE (cumple GDPR).
-                        Política:{" "}
+                        Almacena datos y gestiona el envío de correos (Magic
+                        Links) en servidores de la UE. Política:{" "}
                         <a
                           href="https://supabase.com/privacy"
                           target="_blank"
@@ -450,6 +454,19 @@ export default function PrivacidadPage() {
                     la Unión Europea.
                   </p>
                 </div>
+                <div className="flex items-start gap-3 p-3 bg-dark-800/50 rounded-lg border border-dark-700 mt-3">
+                  <Globe className="w-5 h-5 text-gold-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <strong className="text-white">
+                      Encuestas Externas (Tally / Otros)
+                    </strong>
+                    <p className="text-sm text-dark-400 mt-1 m-0">
+                      Si eliges la opción "Votar sin registrarse", serás
+                      redirigido a una plataforma externa. Esa plataforma tiene
+                      sus propias políticas de privacidad.
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -471,9 +488,9 @@ export default function PrivacidadPage() {
                   <div className="flex items-start gap-3 p-3 bg-dark-800/50 rounded-lg border border-dark-700">
                     <Cookie className="w-5 h-5 text-gold-400 mt-0.5 flex-shrink-0" />
                     <div>
-                      <strong className="text-white">Google OAuth</strong>
+                      <strong className="text-white">Sesión (Auth)</strong>
                       <p className="text-sm text-dark-400 mt-1 m-0">
-                        Para mantener tu sesión activa
+                        Para mantener tu sesión activa y segura
                       </p>
                     </div>
                   </div>
@@ -485,7 +502,7 @@ export default function PrivacidadPage() {
                         Seguridad (CSRF Protection)
                       </strong>
                       <p className="text-sm text-dark-400 mt-1 m-0">
-                        Para prevenir ataques
+                        Para prevenir ataques informáticos
                       </p>
                     </div>
                   </div>
@@ -551,7 +568,7 @@ export default function PrivacidadPage() {
                       <strong className="text-white">
                         📅 Datos personales:
                       </strong>{" "}
-                      Foto y ID de Google se eliminan{" "}
+                      Foto, ID de Google y correos electrónicos se eliminan{" "}
                       <strong className="text-white">
                         3 días después de la gala
                       </strong>
@@ -713,8 +730,8 @@ export default function PrivacidadPage() {
                     Tu voto es 100% anónimo.
                   </strong>{" "}
                   Las políticas de seguridad impiden técnicamente vincular tu
-                  identidad con tus elecciones. Google OAuth solo verifica que
-                  eres real, nunca rastrea tus votos.
+                  identidad con tus elecciones. La autenticación solo verifica
+                  que eres real, nunca rastrea tus votos.
                 </p>
                 <p className="text-dark-500 text-xs">
                   © 2025 Moro TW Awards · Hecho con ❤️ para la comunidad

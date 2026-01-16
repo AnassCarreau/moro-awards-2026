@@ -55,7 +55,7 @@ export default async function NominarPage() {
               Inicia Sesión
             </h1>
             <p className="text-dark-400">
-              Debes iniciar sesión con Google para poder nominar
+              Debes iniciar sesión para poder nominar o ir a la web externa
             </p>
           </CardContent>
         </Card>

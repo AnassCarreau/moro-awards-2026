@@ -1,6 +1,6 @@
 "use client";
 
-import { memo } from "react";
+import { memo, useState, useEffect } from "react"; // <--- 1. Añadimos useState y useEffect
 import { motion, AnimatePresence } from "framer-motion";
 import { useCountdown } from "@/hooks/useCountdown";
 import { formatTimeUnit } from "@/lib/utils";
@@ -92,7 +92,6 @@ function LiveIndicator() {
       animate={{ scale: 1, opacity: 1 }}
       className="flex flex-col items-center"
     >
-      {/* VERSIÓN SIMPLIFICADA: Solo un pulso suave */}
       <motion.div
         animate={{
           scale: [1, 1.05, 1],
@@ -104,7 +103,6 @@ function LiveIndicator() {
         }}
         className="relative"
       >
-        {/* Círculo principal - SIN parpadeos ni opacity changes */}
         <div className="w-32 h-32 sm:w-48 sm:h-48 rounded-full bg-gradient-to-br from-red-500/20 to-red-600/10 flex items-center justify-center border-2 border-red-500/30">
           <div className="w-20 h-20 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center shadow-2xl shadow-red-500/30">
             <span className="text-white font-bold text-2xl sm:text-4xl tracking-wider">
@@ -113,7 +111,6 @@ function LiveIndicator() {
           </div>
         </div>
 
-        {/* Solo UN anillo de pulso suave */}
         <motion.div
           animate={{
             scale: [1, 1.8],
@@ -163,8 +160,22 @@ export function CountdownTimer({
   description,
   isLive = false,
 }: CountdownTimerProps) {
+  // 2. Estado para controlar si estamos en el cliente
+  const [isMounted, setIsMounted] = useState(false);
+
   const { days, hours, minutes, seconds } = useCountdown(targetDate);
   const showDays = days > 0;
+
+  // 3. Efecto que se ejecuta SOLO en el navegador una vez
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  // 4. Si NO estamos montados (es decir, estamos en el servidor), no renderizamos nada
+  // Esto evita que el servidor pinte un "4" y el cliente un "3", causando el error.
+  if (!isMounted) {
+    return null;
+  }
 
   return (
     <div className="w-full flex flex-col items-center gap-6 sm:gap-8 py-4 sm:py-8">
