@@ -18,7 +18,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import Link from "next/link";
 import type { User as SupabaseUser } from "@supabase/supabase-js";
-
+import { useRouter } from "next/navigation";
 // --- LISTA NEGRA SIMPLE ---
 const disposableDomains = [
   "yopmail.com",
@@ -58,7 +58,7 @@ export function AuthButton() {
   const [email, setEmail] = useState("");
   const [isMagicLinkLoading, setIsMagicLinkLoading] = useState(false);
   const [magicLinkSent, setMagicLinkSent] = useState(false);
-
+  const router = useRouter();
   const supabase = createClient();
 
   useEffect(() => {
@@ -98,11 +98,14 @@ export function AuthButton() {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user ?? null);
-      if (session?.user) setShowModal(false);
+      if (session?.user) {
+        setShowModal(false);
+        router.refresh();
+      }
     });
 
     return () => subscription.unsubscribe();
-  }, [supabase.auth]);
+  }, [supabase.auth, router]);
 
   // Opción 1: Google
   const handleGoogleSignIn = async () => {
@@ -399,7 +402,7 @@ export function AuthButton() {
                     >
                       <ExternalLink className="w-4 h-4 group-hover:scale-110 transition-transform" />
                       <span className="font-medium text-sm">
-                        Votar sin registrarse (Encuesta Externa)
+                        Votar sin correo
                       </span>
                     </a>
 
