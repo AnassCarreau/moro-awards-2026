@@ -1,128 +1,49 @@
 "use server";
 
-import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
+import { createClient } from "@/lib/supabase/server";
+import type { EventPhase } from "@/types/database";
 
+// Las reglas (fase, un voto por categoría, finalista de esa categoría) las impone la BD.
 export async function createVote(finalistId: string, categoryId: number) {
   const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { error: "Entra con tu cuenta de X para votar." };
 
-  // Verificar autenticación
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser();
-  if (authError || !user) {
-    return { error: "Debes iniciar sesión para votar" };
-  }
-
-  // Verificar fase actual
-  const { data: config } = await supabase
-    .from("event_config")
-    .select("*")
-    .eq("id", 1)
-    .single();
-
-  if (!config) {
-    return { error: "Error al verificar la configuración del evento" };
-  }
-
-  const now = new Date();
-  const curationEnd = new Date(config.curation_end);
-  const votingEnd = new Date(config.voting_end);
-
-  // Verificar que estamos en fase de votación
-  if (config.force_phase && config.force_phase !== "voting") {
-    return { error: "La votación no está disponible en este momento" };
-  }
-
-  if (!config.force_phase && (now < curationEnd || now >= votingEnd)) {
-    return { error: "La votación no está disponible en este momento" };
-  }
-
-  // Verificar que el usuario no ha votado en esta categoría
-  const { data: existingVote } = await supabase
+  const { error } = await supabase
     .from("votes")
-    .select("id")
-    .eq("user_id", user.id)
-    .eq("category_id", categoryId)
-    .single();
+    .insert({ finalist_id: finalistId, category_id: categoryId });
 
-  if (existingVote) {
-    return { error: "Ya has votado en esta categoría" };
+  if (error) {
+    if (error.code === "23505") return { error: "Ya votaste en esta categoría." };
+    if (error.code === "42501") return { error: "La votación está cerrada." };
+    if (error.code === "23503") return { error: "Ese finalista no es de esta categoría." };
+    console.error("vote insert", error);
+    return { error: "No se pudo guardar el voto. Inténtalo otra vez." };
   }
-
-  // Verificar que el finalista existe
-  const { data: finalist } = await supabase
-    .from("finalists")
-    .select("id, category_id")
-    .eq("id", finalistId)
-    .single();
-
-  if (!finalist || finalist.category_id !== categoryId) {
-    return { error: "Finalista no válido" };
-  }
-
-  // Insertar voto (el trigger incrementará vote_count automáticamente)
-  const { error: insertError } = await supabase.from("votes").insert({
-    user_id: user.id,
-    finalist_id: finalistId,
-    category_id: categoryId,
-  });
-
-  if (insertError) {
-    console.error("Error inserting vote:", insertError);
-    return { error: "Error al guardar el voto" };
-  }
-
   revalidatePath("/votar");
   return { success: true };
 }
 
-export async function getFinalistsByCategory() {
+async function adminRpc(fn: string, args: Record<string, unknown>) {
   const supabase = await createClient();
-
-  const { data, error } = await supabase
-    .from("finalists")
-    .select("*, category:categories(*)")
-    .order("category_id", { ascending: true });
-
+  const { error } = await supabase.rpc(fn, args);
   if (error) {
-    console.error("Error fetching finalists:", error);
-    return [];
+    console.error(fn, error);
+    return { error: error.message };
   }
-
-  return data;
+  revalidatePath("/admin");
+  revalidatePath("/gala");
+  revalidatePath("/");
+  return { success: true };
 }
 
-export async function getUserVotes(userId: string) {
-  const supabase = await createClient();
-
-  const { data, error } = await supabase
-    .from("votes")
-    .select("*")
-    .eq("user_id", userId);
-
-  if (error) {
-    console.error("Error fetching user votes:", error);
-    return [];
-  }
-
-  return data;
+export async function revealCategory(categoryId: number) {
+  return adminRpc("reveal_category", { p_category_id: categoryId });
 }
-
-export async function getRevealedFinalists() {
-  const supabase = await createClient();
-
-  const { data, error } = await supabase
-    .from("finalists")
-    .select("*, category:categories(*)")
-    .eq("is_revealed", true)
-    .order("revealed_at", { ascending: false });
-
-  if (error) {
-    console.error("Error fetching revealed finalists:", error);
-    return [];
-  }
-
-  return data;
+export async function hideCategory(categoryId: number) {
+  return adminRpc("hide_category", { p_category_id: categoryId });
+}
+export async function setPhase(phase: EventPhase | null) {
+  return adminRpc("set_phase", { p_phase: phase });
 }

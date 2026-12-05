@@ -1,87 +1,56 @@
-# Moro Awards 2025 🏆
+# Moro TW Awards 2026
 
-Plataforma oficial de votación y premios para los **Moro Awards 2025**. Una aplicación web interactiva diseñada para gestionar todo el ciclo de vida del evento, desde las nominaciones hasta la gala en vivo.
+Los premios de MoroTwitter: votación con cuenta de X y gala con revelación en directo.
 
-## 🚀 Tecnologías
+**Stack:** Next.js 15 (App Router, Server Actions) · React 19 · Tailwind · Supabase (Postgres + Auth con X) · Vercel.
 
-Este proyecto está construido con un stack moderno enfocado en rendimiento y experiencia de usuario:
+## Fases
 
-- **Framework:** [Next.js 14](https://nextjs.org/) (App Router & Server Actions)
-- **Lenguaje:** [TypeScript](https://www.typescriptlang.org/)
-- **Base de Datos & Auth:** [Supabase](https://supabase.com/) (PostgreSQL + Google OAuth)
-- **Estilos:** [Tailwind CSS 3](https://tailwindcss.com/)
-- **Animaciones:** [Framer Motion](https://www.framer.com/motion/)
-- **Testing:** [Playwright](https://playwright.dev/)
-- **Despliegue:** Optimizado para [Netlify](https://www.netlify.com/)
+`soon` (antes de abrir) → `voting` → `waiting` (votación cerrada, cuenta atrás a la gala) → `gala` (revelación en directo) → `results`.
+Van solas por fechas (`event_config`) y puedes forzarlas desde `/admin`. `results` solo se activa a mano al terminar la gala.
 
-## ✨ Características Principales
+## Puesta en marcha (una vez)
 
-- **Sistema de Fases Automático:** Control temporal del evento (Nominaciones → Curación → Votación → Gala → Resultados) gestionado centralizadamente.
-- **Votación Segura:** Autenticación mediante Google para garantizar un voto único por usuario.
-- **Modo Gala en Vivo:** Interfaz inmersiva con revelación de ganadores en tiempo real.
-- **Nominaciones Dinámicas:** Soporte para nominaciones por usuario, enlace o texto según la categoría.
+1. **Supabase:** crea un proyecto nuevo. SQL Editor → pega `supabase/schema.sql` → Run. Ajusta las fechas del `insert into event_config` antes.
+2. **App de X:** en [developer.x.com](https://developer.x.com) crea una app con *User authentication* OAuth 2.0 (tipo *Web App*), permisos de lectura.
+   - Callback URI: `https://TU-PROYECTO.supabase.co/auth/v1/callback`
+   - Website: tu dominio de Vercel.
+3. **Supabase → Authentication → Providers → X / Twitter (OAuth 2.0):** actívalo y pega el Client ID y Client Secret de X.
+4. **Supabase → Authentication → URL Configuration:**
+   - Site URL: `https://tu-dominio.vercel.app`
+   - Redirect URLs: `https://tu-dominio.vercel.app/auth/callback` y `http://localhost:3000/auth/callback`
+     (si falta, Supabase ignora el `redirectTo` en silencio).
+5. **Vercel:** importa el repo y añade las variables de `.env.example`.
+6. **Hazte admin:** entra una vez en la web con tu X y ejecuta en el SQL Editor:
+   ```sql
+   insert into admins (user_id)
+   select id from auth.users where raw_user_meta_data->>'user_name' = 'TU_HANDLE';
+   ```
+7. **Categorías y finalistas:** cárgalos desde Table Editor (`categories`, luego `finalists`) o con SQL (hay un ejemplo al final de `schema.sql`). `display_handle` es el @ sin arroba; `avatar_url` es opcional y sustituye al avatar automático.
 
-## 🛠️ Configuración Local
+**Antes de anunciarlo:** prueba el login desde dentro de la app de X en iOS y en Android (el navegador interno a veces pierde la cookie del login; si pasa, la web muestra cómo abrirla en Safari/Chrome).
 
-Sigue estos pasos para ejecutar el proyecto en tu máquina.
+## Durante la gala
 
-### 1. Prerrequisitos
+`/admin` → "Gala en directo" → "Revelar" en cada categoría. El podio (top 3) se calcula en la base de datos en ese momento; `/gala` se actualiza sola cada 5 s. "Ocultar" deshace una revelación. Al acabar: "Resultados".
 
-- Node.js 18 o superior.
-- Una cuenta y proyecto creado en Supabase.
+## Seguridad
 
-### 2. Variables de Entorno
+Todo lo impone la base de datos (RLS), no la web: un voto por cuenta y categoría, solo en fase de votación, el finalista debe ser de esa categoría, nadie puede leer votos ajenos y los recuentos solo existen dentro de `reveal_category()`, que solo pueden ejecutar los admins.
 
-Crea un archivo `.env.local` en la raíz del proyecto y añade tus credenciales:
+## Desarrollo
 
 ```bash
-NEXT_PUBLIC_SUPABASE_URL=tuh_url_de_supabase
-NEXT_PUBLIC_SUPABASE_ANON_KEY=tu_anon_key_de_supabase
-3. Instalación
-Instala las dependencias del proyecto:
-
-Bash
-
+cp .env.example .env.local   # rellena con tu proyecto
 npm install
-4. Ejecución
-Inicia el servidor de desarrollo:
-
-Bash
-
 npm run dev
-Abre http://localhost:3000 en tu navegador para ver la aplicación.
+npx tsx src/lib/phases.test.ts   # test de fases
+npm test                          # E2E con Playwright
+```
 
-🧪 Tests
-Este proyecto utiliza Playwright para pruebas end-to-end (E2E).
-
-Bash
-
-# Ejecutar todos los tests
-npx playwright test
-
-# Ejecutar tests con interfaz gráfica
-npx playwright test --ui
-📂 Estructura del Proyecto
-Plaintext
-
-src/
-├── app/                  # Rutas y páginas (App Router)
-│   ├── api/              # Endpoints de API y Webhooks
-│   ├── auth/             # Callbacks de autenticación
-│   ├── gala/             # Vista del evento en vivo
-│   ├── nominar/          # Flujo de nominaciones
-│   └── votar/            # Flujo de votación
-├── components/           # Componentes de React reutilizables
-│   ├── ui/               # Componentes base (Botones, Inputs, Cards)
-│   └── ...               # Componentes específicos (Gala, Votación)
-├── lib/                  # Utilidades y lógica de negocio
-│   ├── supabase/         # Cliente y Middleware de Supabase
-│   └── phases.ts         # Máquina de estados de las fases del evento
-└── types/                # Definiciones de tipos TypeScript (Database, Config)
-🔒 Privacidad y OAuth
-Este proyecto utiliza Google OAuth para la autenticación de usuarios.
-
-La política de privacidad se encuentra disponible en https://morotw2025.netlify.app/privacy.
-
-Solo se recopilan datos públicos para la validación única de votos y nominaciones.
+Test de la base de datos (necesita Docker):
+```bash
+docker run -d --name moropg -e POSTGRES_PASSWORD=x postgres:16-alpine
+docker cp supabase/test/auth-stub.sql moropg:/s.sql; docker cp supabase/schema.sql moropg:/schema.sql; docker cp supabase/test/rls.sql moropg:/t.sql
+docker exec moropg sh -c 'psql -U postgres -q -f /s.sql && psql -U postgres -q -f /schema.sql && psql -U postgres -f /t.sql'
 ```

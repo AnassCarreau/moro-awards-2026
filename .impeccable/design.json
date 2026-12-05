@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T20:58:42.963179+00:00",
+  "title": "Design System: Moro TW Awards",
+  "extensions": {
+    "colorMeta": {
+      "velvet-950": {
+        "role": "neutral",
+        "displayName": "Terciopelo Hondo",
+        "canonical": "#1c0613",
+        "tonalRamp": [
+          "#080206",
+          "#0e030a",
+          "#14040d",
+          "#1c0613",
+          "#55444e",
+          "#8e8289",
+          "#bbb4b8",
+          "#e4e1e3"
+        ]
+      },
+      "velvet-900": {
+        "role": "neutral",
+        "displayName": "Terciopelo Noche",
+        "canonical": "#2a0a1d",
+        "tonalRamp": [
+          "#0d0309",
+          "#15050e",
+          "#1d0714",
+          "#2a0a1d",
+          "#5f4756",
+          "#94848e",
+          "#bfb6bb",
+          "#e5e2e4"
+        ]
+      },
+      "velvet-sheen": {
+        "role": "neutral",
+        "displayName": "Brillo del Terciopelo",
+        "canonical": "#4a1235",
+        "tonalRamp": [
+          "#160510",
+          "#25091a",
+          "#340d25",
+          "#4a1235",
+          "#774d68",
+          "#a4889a",
+          "#c9b8c2",
+          "#e9e3e7"
+        ]
+      },
+      "velvet-800": {
+        "role": "neutral",
+        "displayName": "Terciopelo",
+        "canonical": "#3b0d2a",
+        "tonalRamp": [
+          "#12040d",
+          "#1e0615",
+          "#29091d",
+          "#3b0d2a",
+          "#6c4a5f",
+          "#9d8694",
+          "#c4b6bf",
+          "#e7e2e5"
+        ]
+      },
+      "velvet-700": {
+        "role": "neutral",
+        "displayName": "Granate del Faldón",
+        "canonical": "#561a3e",
+        "tonalRamp": [
+          "#1a0813",
+          "#2b0d1f",
+          "#3c122b",
+          "#561a3e",
+          "#80536e",
+          "#aa8c9e",
+          "#ccbac5",
+          "#ebe4e8"
+        ]
+      },
+      "teal-800": {
+        "role": "secondary",
+        "displayName": "Verde Petróleo",
+        "canonical": "#0e3b3a",
+        "tonalRamp": [
+          "#041211",
+          "#071e1d",
+          "#0a2929",
+          "#0e3b3a",
+          "#4a6c6b",
+          "#869d9c",
+          "#b7c4c4",
+          "#e2e7e7"
+        ]
+      },
+      "gold-300": {
+        "role": "primary",
+        "displayName": "Oro Claro",
+        "canonical": "#f0cf86",
+        "tonalRamp": [
+          "#483e28",
+          "#786843",
+          "#a8915e",
+          "#f0cf86",
+          "#f4dba4",
+          "#f8e7c2",
+          "#faf1db",
+          "#fdf9f0"
+        ]
+      },
+      "gold-400": {
+        "role": "primary",
+        "displayName": "Oro Bordado",
+        "canonical": "#e3b55c",
+        "tonalRamp": [
+          "#44361c",
+          "#725a2e",
+          "#9f7f40",
+          "#e3b55c",
+          "#eac885",
+          "#f1daae",
+          "#f7e9ce",
+          "#fcf6eb"
+        ]
+      },
+      "gold-500": {
+        "role": "primary",
+        "displayName": "Hilo de Oro",
+        "canonical": "#d9a441",
+        "tonalRamp": [
+          "#413114",
+          "#6c5220",
+          "#98732e",
+          "#d9a441",
+          "#e2bb70",
+          "#ecd2a0",
+          "#f4e4c6",
+          "#faf4e8"
+        ]
+      },
+      "ivory-50": {
+        "role": "neutral",
+        "displayName": "Marfil",
+        "canonical": "#fbf7ef",
+        "tonalRamp": [
+          "#4b4a48",
+          "#7e7c78",
+          "#b0ada7",
+          "#fbf7ef",
+          "#fcf9f3",
+          "#fdfbf7",
+          "#fefdfa",
+          "#fffefd"
+        ]
+      },
+      "ivory-100": {
+        "role": "neutral",
+        "displayName": "Seda",
+        "canonical": "#f6efe2",
+        "tonalRamp": [
+          "#4a4844",
+          "#7b7871",
+          "#aca79e",
+          "#f6efe2",
+          "#f8f3e9",
+          "#faf7f0",
+          "#fcfaf6",
+          "#fefdfc"
+        ]
+      },
+      "ivory-300": {
+        "role": "neutral",
+        "displayName": "Lino",
+        "canonical": "#e6d8c0",
+        "tonalRamp": [
+          "#45413a",
+          "#736c60",
+          "#a19786",
+          "#e6d8c0",
+          "#ece2d0",
+          "#f2ece0",
+          "#f8f3ec",
+          "#fcfaf7"
+        ]
+      },
+      "ivory-400": {
+        "role": "neutral",
+        "displayName": "Lino Gastado",
+        "canonical": "#cdb99b",
+        "tonalRamp": [
+          "#3e382f",
+          "#665c4e",
+          "#90826c",
+          "#cdb99b",
+          "#dacab4",
+          "#e6dccd",
+          "#f0eae1",
+          "#f9f7f3"
+        ]
+      },
+      "rose-400": {
+        "role": "tertiary",
+        "displayName": "Rosa Directo",
+        "canonical": "#f08a8a",
+        "tonalRamp": [
+          "#482929",
+          "#784545",
+          "#a86161",
+          "#f08a8a",
+          "#f4a7a7",
+          "#f8c4c4",
+          "#fadcdc",
+          "#fdf1f1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Event name in the home hero only; uppercase Reem Kufi."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles and the gala category name (2.25rem mobile, 3rem desktop)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Category names on the ballot and winner names (1.5rem mobile)."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Countdown digits, solid gold-400 in arches (2rem mobile)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanations and descriptions; 1rem in cards."
+      },
+      "body-strong": {
+        "displayName": "Body Strong",
+        "purpose": "Finalist names and button labels."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Countdown unit names only; uppercase, tracked."
+      }
+    },
+    "shadows": [
+      {
+        "name": "thread-inlay",
+        "value": "inset 0 0 0 1.5px #d9a441, inset 0 0 0 4px #2a0a1d, inset 0 0 0 5px rgba(217,164,65,.45)",
+        "purpose": "Double gold thread edging every horseshoe arch; the only shadow in the system."
+      }
+    ],
+    "motion": [
+      {
+        "name": "rise",
+        "value": "900ms cubic-bezier(0.16,1,0.3,1)",
+        "purpose": "Entrance: translateY(24px) and fade, staggered in hero and gala."
+      },
+      {
+        "name": "stitch",
+        "value": "1400ms cubic-bezier(0.65,0,0.35,1)",
+        "purpose": "Gold thread drawing the winner's arch (stroke-dashoffset 1 to 0)."
+      },
+      {
+        "name": "knot",
+        "value": "420ms cubic-bezier(0.16,1,0.3,1)",
+        "purpose": "Aakad tying when a vote is confirmed (scale 0, 1.25, 1)."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "1ms",
+        "purpose": "All animations and transitions collapse under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "420px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      }
+    ],
+    "surfaces": {
+      "page-light": "radial-gradient(120% 60% at 50% 0%, #4a1235 0%, transparent 60%) fixed over #2a0a1d",
+      "sfifa": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cg fill='none' stroke='%23d9a441' stroke-width='1.4'%3E%3Cpath d='M0 5c2-4 6-4 8 0s6 4 8 0'/%3E%3Cpath d='M0 5c2 4 6 4 8 0s6-4 8 0' stroke-opacity='.55'/%3E%3C/g%3E%3Ccircle cx='8' cy='5' r='1.3' fill='%23f0cf86'/%3E%3C/svg%3E\")",
+      "focus": "2px solid #f0cf86, offset 3px",
+      "selection": "#d9a441 on #2a0a1d"
+    }
+  },
+  "components": [
+    {
+      "name": "Gold Button",
+      "kind": "button",
+      "refersTo": "button-gold",
+      "description": "The single primary action per view; carries the X logo when it is login.",
+      "html": "<button class=\"ds-btn-gold\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z\"/></svg>Votar con X</button>",
+      "css": ".ds-btn-gold{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:9999px;font-family:'Readex Pro',system-ui,sans-serif;font-weight:600;font-size:16px;cursor:pointer;transition:background-color .15s,color .15s;background:#d9a441;color:#1c0613;border:none;} .ds-btn-gold:hover{background:#f0cf86;} .ds-btn-gold:focus-visible{outline:2px solid #f0cf86;outline-offset:3px;} .ds-btn-gold:disabled{opacity:.5;cursor:not-allowed;}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action: gold thread outline pill.",
+      "html": "<button class=\"ds-btn-line\">Ver categorías</button>",
+      "css": ".ds-btn-line{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:9999px;font-family:'Readex Pro',system-ui,sans-serif;font-weight:600;font-size:16px;cursor:pointer;transition:background-color .15s,color .15s;background:transparent;color:#f0cf86;border:1px solid rgba(217,164,65,.7);} .ds-btn-line:hover{background:rgba(217,164,65,.1);} .ds-btn-line:focus-visible{outline:2px solid #f0cf86;outline-offset:3px;}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sticky velvet header with Kufi wordmark, pill links and a sfifa trim at its foot.",
+      "html": "<header class=\"ds-nav\"><div class=\"ds-nav-row\"><a class=\"ds-nav-mark\" href=\"#\">MORO TW <span>2026</span></a><nav class=\"ds-nav-links\"><a href=\"#\" class=\"ds-nav-link\">Votar</a><a href=\"#\" class=\"ds-nav-link\" aria-current=\"page\"><i class=\"ds-nav-dot\"></i>Gala</a></nav></div><div class=\"ds-nav-sfifa\"></div></header>",
+      "css": ".ds-nav{background:rgba(42,10,29,.9);font-family:'Readex Pro',system-ui,sans-serif;} .ds-nav-row{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 20px;} .ds-nav-mark{font-family:'Reem Kufi',serif;font-weight:700;font-size:18px;letter-spacing:.025em;word-spacing:.22em;color:#fbf7ef;text-decoration:none;} .ds-nav-mark span{color:#e3b55c;} .ds-nav-links{display:flex;gap:4px;} .ds-nav-link{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:9999px;font-size:14px;font-weight:500;color:#e6d8c0;text-decoration:none;transition:color .15s;} .ds-nav-link:hover{color:#fbf7ef;} .ds-nav-link:focus-visible{outline:2px solid #f0cf86;outline-offset:3px;} .ds-nav-link[aria-current=page]{background:rgba(217,164,65,.15);color:#f0cf86;} .ds-nav-dot{width:8px;height:8px;border-radius:9999px;background:#f08a8a;} .ds-nav-sfifa{height:10px;opacity:.7;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cg fill='none' stroke='%23d9a441' stroke-width='1.4'%3E%3Cpath d='M0 5c2-4 6-4 8 0s6 4 8 0'/%3E%3Cpath d='M0 5c2 4 6 4 8 0s6-4 8 0' stroke-opacity='.55'/%3E%3C/g%3E%3Ccircle cx='8' cy='5' r='1.3' fill='%23f0cf86'/%3E%3C/svg%3E\") repeat-x center/16px 10px;}"
+    },
+    {
+      "name": "Category Chip",
+      "kind": "chip",
+      "refersTo": "category-chip",
+      "description": "Jump link to a ballot category; its aakad fills once voted.",
+      "html": "<div class=\"ds-chips\"><a href=\"#\" class=\"ds-chip\"><svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\" fill=\"#d9a441\"/><path d=\"M5 10c2-3 8-3 10 0M5 10c2 3 8 3 10 0M10 4c-2 2-2 10 0 12\" fill=\"none\" stroke=\"#2a0a1d\" stroke-width=\"1.2\" stroke-linecap=\"round\"/></svg>Tuitero del año</a><a href=\"#\" class=\"ds-chip\"><svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#d9a441\" stroke-width=\"1.4\" stroke-linecap=\"round\"><circle cx=\"10\" cy=\"8.5\" r=\"6\"/><path d=\"M10 14.5c-2.5 2.5-.5 4.5 1.5 3\" stroke-opacity=\".7\"/></g></svg>Hilo del año</a></div>",
+      "css": ".ds-chips{display:flex;gap:8px;flex-wrap:wrap;} .ds-chip{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:9999px;background:#3b0d2a;color:#e6d8c0;font:400 14px 'Readex Pro',system-ui,sans-serif;text-decoration:none;transition:color .15s;} .ds-chip svg{width:16px;height:16px;} .ds-chip:hover{color:#fbf7ef;} .ds-chip:focus-visible{outline:2px solid #f0cf86;outline-offset:3px;}"
+    },
+    {
+      "name": "Finalist Card",
+      "kind": "card",
+      "refersTo": "finalist-card",
+      "description": "Ballot radio card with arch avatar; selected turns teal, voted gets a gold wash and 'Tu voto' tag.",
+      "html": "<div class=\"ds-fcards\"><button class=\"ds-fcard\"><span class=\"ds-arch\">NO</span><span><b>Nour</b><small>@nour</small></span></button><button class=\"ds-fcard ds-fcard--sel\"><span class=\"ds-arch\">YA</span><span><b>Yassine</b><small>@yassine</small></span></button><button class=\"ds-fcard ds-fcard--voted\"><span class=\"ds-arch\">SA</span><span><b>Salma B.</b><small>@salma</small></span><em>Tu voto</em></button></div>",
+      "css": ".ds-fcards{display:grid;gap:12px;} .ds-fcard{position:relative;display:flex;align-items:center;gap:16px;padding:12px 16px 12px 12px;border:none;border-radius:16px;background:#3b0d2a;text-align:left;cursor:pointer;font-family:'Readex Pro',system-ui,sans-serif;transition:background-color .15s;} .ds-fcard:focus-visible{outline:2px solid #f0cf86;outline-offset:3px;} .ds-fcard b{display:block;color:#fbf7ef;font-weight:600;} .ds-fcard small{display:block;color:#f0cf86;font-size:14px;} .ds-fcard--sel{background:#0e3b3a;box-shadow:0 0 0 1px #e3b55c;} .ds-fcard--voted{background:rgba(217,164,65,.15);box-shadow:0 0 0 1px #d9a441;} .ds-fcard em{position:absolute;top:-8px;right:12px;padding:2px 8px;border-radius:9999px;background:#d9a441;color:#1c0613;font:600 12px 'Readex Pro',sans-serif;} .ds-arch{display:flex;align-items:center;justify-content:center;width:56px;height:64px;flex-shrink:0;border-radius:999px 999px 14px 14px;background:#0e3b3a;color:#f0cf86;font:500 20px 'Reem Kufi',serif;box-shadow: inset 0 0 0 1.5px #d9a441, inset 0 0 0 4px #2a0a1d, inset 0 0 0 5px rgba(217,164,65,.45);}"
+    },
+    {
+      "name": "Countdown Arches",
+      "kind": "custom",
+      "refersTo": "arch-frame",
+      "description": "Solid gold Kufi numerals inside thread-lined horseshoe arches.",
+      "html": "<div class=\"ds-cd\"><div class=\"ds-cd-a\"><b>12</b><span>días</span></div><div class=\"ds-cd-a\"><b>08</b><span>horas</span></div><div class=\"ds-cd-a\"><b>45</b><span>min</span></div><div class=\"ds-cd-a\"><b>09</b><span>seg</span></div></div>",
+      "css": ".ds-cd{display:flex;gap:12px;justify-content:center;padding:24px;background:#3b0d2a;} .ds-cd-a{display:flex;flex-direction:column;align-items:center;width:80px;padding:28px 4px 12px;border-radius:999px 999px 14px 14px;background:rgba(28,6,19,.6);box-shadow: inset 0 0 0 1.5px #d9a441, inset 0 0 0 4px #2a0a1d, inset 0 0 0 5px rgba(217,164,65,.45);} .ds-cd-a b{font:500 40px/1 'Reem Kufi',serif;font-variant-numeric:tabular-nums;color:#e3b55c;} .ds-cd-a span{margin-top:8px;font:400 11px 'Readex Pro',sans-serif;text-transform:uppercase;letter-spacing:.12em;color:#e6d8c0;}"
+    },
+    {
+      "name": "Sfifa Trim",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Repeating gold braid that frames the hero and separates regions.",
+      "html": "<div class=\"ds-sfifa-wrap\"><div class=\"ds-sfifa\"></div></div>",
+      "css": ".ds-sfifa-wrap{padding:24px;background:#2a0a1d;} .ds-sfifa{height:10px;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cg fill='none' stroke='%23d9a441' stroke-width='1.4'%3E%3Cpath d='M0 5c2-4 6-4 8 0s6 4 8 0'/%3E%3Cpath d='M0 5c2 4 6 4 8 0s6-4 8 0' stroke-opacity='.55'/%3E%3C/g%3E%3Ccircle cx='8' cy='5' r='1.3' fill='%23f0cf86'/%3E%3C/svg%3E\") repeat-x center/16px 10px;}"
+    },
+    {
+      "name": "Live Badge",
+      "kind": "chip",
+      "refersTo": "live-badge",
+      "description": "Rose pill that marks the gala as live; the only uppercase badge in the system.",
+      "html": "<span class=\"ds-live\">En directo</span>",
+      "css": ".ds-live{display:inline-block;padding:4px 12px;border-radius:9999px;background:#f08a8a;color:#1c0613;font:600 12px 'Readex Pro',sans-serif;text-transform:uppercase;letter-spacing:.05em;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Noche de boda: caftán",
+    "overview": "The site is the community's wedding night. The ground is deep garnet velvet, lit softly from above as if under a hall's chandeliers; the decoration is gold thread, worked the way a takchita is worked: braided sfifa trim along edges, aakad knot buttons that close, horseshoe arches that frame faces. When a winner is announced, the thread is stitched around their arch and the amaria lifts them up.\n\nDensity is low and phone-first. One column on mobile, at most two in grids, generous vertical rhythm between sections, every tap target at least 44px. Gold is linework and the single filled action; it is never a gradient, a glow or gradient text. The world refuses the generic black-and-gold awards page with trophies, spotlights and lens flares.\n\nDisplay type is Reem Kufi, a Kufic-geometric Latin with an Arabic-calligraphic temperament; body type is Readex Pro, a warm humanist sans built alongside Arabic. Copy is Spanish, casual, Twitter-native.",
+    "keyCharacteristics": [
+      "Garnet velvet ground (velvet-900) with velvet-800 panels; petrol teal only as the \"chosen\" field and the empty avatar ground.",
+      "Gold thread as line: sfifa braid, 1.5px thread-lined arches, dashed \"embroidered\" stroke on the edition year.",
+      "Aakad knot buttons mark selection and progress; horseshoe arches hold every avatar and every numeral.",
+      "Pill-shaped actions, softly rounded cards, a 28px-rounded stage for the gala.",
+      "Motion is sewing: thread draws, knots tie, things rise; all of it collapses under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The Thread Not Paint Rule",
+        "body": "Gold is drawn, not poured: lines, knots, outlines and one solid button. No gold gradients, no gold gradient text, no gold glows.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Gold Button Rule",
+        "body": "Each view has at most one filled gold action; every other action is the gold outline (line) button or a text link.",
+        "section": "colors"
+      },
+      {
+        "name": "The Rose Means Live Rule",
+        "body": "Rose-400 appears only for live state and errors. It is never decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Kufic For Names Rule",
+        "body": "Reem Kufi sets names of things (event, pages, categories, winners) and numerals; it never sets running copy, buttons or form text.",
+        "section": "typography"
+      },
+      {
+        "name": "The Wrap-Balanced Heading Rule",
+        "body": "h1 to h3 use `text-wrap: balance`; long finalist names may break anywhere (`overflow-wrap: anywhere`) and clamp to two lines.",
+        "section": "typography"
+      },
+      {
+        "name": "The Velvet Has No Shadows Rule",
+        "body": "Lift is expressed by a lighter velvet tone or a gold line, never by an outer shadow or glow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** draw gold as thread: sfifa trim, 1.5px thread inlay, dashed stroke, filled aakad.",
+      "**Do** put every avatar and every big numeral inside a thread-lined horseshoe arch (`999px 999px 14px 14px`).",
+      "**Do** mark selection and progress with the aakad knot, filling it (with the `knot` animation) when a vote is confirmed.",
+      "**Do** keep one gold-filled pill action per view; everything else is the gold line pill or a link.",
+      "**Do** separate surfaces with velvet tones (900 / 800 / 950) and sfifa trims instead of shadows.",
+      "**Do** keep tap targets at 44px minimum (48px for primary buttons) and text at AA contrast on velvet."
+    ],
+    "donts": [
+      "**Don't** use gold gradients, gold gradient text, glows or spotlight effects; this is not a black-and-gold trophy page.",
+      "**Don't** add outer box-shadows; the only shadow is the inset thread inlay.",
+      "**Don't** use rose-400 for anything except live state and errors.",
+      "**Don't** set running copy or button labels in Reem Kufi.",
+      "**Don't** stitch or outline functional numerals; the embroidered stroke is for the edition year only.",
+      "**Don't** use teal as a page background; it is the \"chosen\" field and the avatar ground."
+    ]
+  }
+}

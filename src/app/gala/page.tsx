@@ -1,66 +1,26 @@
+import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
-import { calculatePhase } from "@/lib/phases";
-import { GalaContent } from "./GalaContent";
-import { Card, CardContent } from "@/components/ui/Card";
-import { Clock, Award } from "lucide-react";
+import { getPhaseInfo } from "@/lib/data";
+import { GalaLive } from "@/components/gala/GalaLive";
+import { Countdown } from "@/components/world/Countdown";
+import { Notice } from "@/components/world/Notice";
+import type { FinalistWithCategory } from "@/types/database";
+
+export const metadata: Metadata = { title: "Gala" };
 
 export default async function GalaPage() {
-  const supabase = await createClient();
+  const phaseInfo = await getPhaseInfo();
+  if (!phaseInfo) return <Notice title="Algo ha fallado" text="No se pudo cargar la configuración. Recarga en un momento." />;
 
-  const { data: config } = await supabase
-    .from("event_config")
-    .select("*")
-    .eq("id", 1)
-    .single();
-
-  if (!config) {
-    return (
-      <div className="min-h-screen flex items-center justify-center px-4">
-        <Card variant="glass" className="max-w-md w-full">
-          <CardContent className="p-8 text-center">
-            <Award className="w-16 h-16 text-gold-400 mx-auto mb-4" />
-            <h1 className="text-2xl font-bold text-white mb-2">Error</h1>
-            <p className="text-dark-400">Error al cargar la configuración</p>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
-
-  const phaseInfo = calculatePhase(config);
-
-  // Si no es fase gala o results, mostrar mensaje de espera
   if (phaseInfo.phase !== "gala" && phaseInfo.phase !== "results") {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4">
-        <Card variant="glass" className="max-w-md w-full">
-          <CardContent className="p-8 text-center">
-            <Clock className="w-16 h-16 text-gold-400 mx-auto mb-4" />
-            <h1 className="text-2xl font-bold text-white mb-2">
-              La Gala Aún No Ha Comenzado
-            </h1>
-            <p className="text-dark-400">
-              Vuelve cuando la ceremonia esté en directo para ver los ganadores
-              revelados en tiempo real.
-            </p>
-          </CardContent>
-        </Card>
-      </div>
+      <Notice title="La gala aún no ha empezado" text="Los ganadores se revelarán aquí, en directo.">
+        {phaseInfo.phase === "waiting" && phaseInfo.targetDate && <Countdown target={phaseInfo.targetDate} />}
+      </Notice>
     );
   }
 
-  // Obtener finalistas revelados iniciales
-  const { data: revealedFinalists } = await supabase
-    .from("finalists")
-    .select("*, category:categories(*)")
-    .eq("is_revealed", true)
-    .order("revealed_at", { ascending: false });
-
-  return (
-    <GalaContent
-      initialFinalists={revealedFinalists || []}
-      isLive={phaseInfo.isLive}
-      isResults={phaseInfo.phase === "results"}
-    />
-  );
+  const supabase = await createClient();
+  const { data } = await supabase.from("finalists").select("*, category:categories(*)").eq("is_revealed", true);
+  return <GalaLive initial={(data ?? []) as FinalistWithCategory[]} live={phaseInfo.phase === "gala"} />;
 }
