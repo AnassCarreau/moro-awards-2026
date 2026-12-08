@@ -43,16 +43,23 @@ begin
   end loop;
 end $$;
 
--- Votos que cuentan: uno por persona (@) y categoría.
+-- ¿Esta cuenta entró con X? (no basta con "no anónima": el registro por correo también crea usuarios)
+create or replace function public.is_x_user(u auth.users)
+returns boolean language sql immutable set search_path = public as $$
+  select not coalesce(u.is_anonymous, false) and coalesce(u.raw_app_meta_data->'providers' ? 'x', false)
+$$;
+
+-- Votos que cuentan: uno por persona (@) y categoría. Los de cuentas que no son de X
+-- ni invitados verificados (p. ej. registradas con correo) no cuentan.
 create or replace function public.valid_votes()
 returns table (vote_id uuid, finalist_id uuid, category_id int, via_x boolean)
 language sql stable security definer set search_path = public as $$
   with v as (
     select v.id, v.finalist_id, v.category_id, v.created_at, v.user_id,
-           not coalesce(u.is_anonymous, false) as via_x,
-           case when not coalesce(u.is_anonymous, false)
+           is_x_user(u) as via_x,
+           case when is_x_user(u)
                 then lower(u.raw_user_meta_data->>'user_name')
-                else d.verified_handle end as who
+                when coalesce(u.is_anonymous, false) then d.verified_handle end as who
       from votes v
       join auth.users u on u.id = v.user_id
       left join dm_codes d on d.user_id = v.user_id
@@ -135,7 +142,7 @@ begin
   if not is_admin() then raise exception 'solo admins'; end if;
   return jsonb_build_object(
     'votantes_x', (select count(distinct v.user_id) from votes v join auth.users u on u.id = v.user_id
-                    where not coalesce(u.is_anonymous, false)),
+                    where is_x_user(u)),
     'invitados_verificados', (select count(*) from dm_codes d where d.verified_handle is not null
                                and exists (select 1 from votes v where v.user_id = d.user_id)),
     'invitados_pendientes', (select count(distinct v.user_id) from votes v
