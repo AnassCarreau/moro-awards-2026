@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LogOut, MessageSquare } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -65,7 +66,13 @@ export function LoginAsGuest({ label = "Votar con código por MD", className = "
 }
 
 export function AuthButton({ user }: { user: U }) {
-  if (!user) return <LoginWithX label="Entrar" className="btn-gold min-h-10 shrink-0 px-4 text-sm" />;
+  // lleva a /votar, donde se elige entre código por MD y X
+  if (!user)
+    return (
+      <Link href="/votar" className="btn-gold min-h-10 shrink-0 px-4 text-sm">
+        Entrar
+      </Link>
+    );
 
   return (
     <div className="flex items-center gap-1">
