@@ -63,7 +63,7 @@ export function DmVerify({ code, verifiedHandle }: { code: string; verifiedHandl
             className="btn-gold min-h-10 px-4 text-sm"
           >
             <Send className="h-4 w-4" />
-            Enviar por MD
+            Copiar y abrir chat
           </a>
         )}
         <button className="btn-line min-h-10 px-4 text-sm" onClick={() => void markCopied()}>
@@ -72,7 +72,7 @@ export function DmVerify({ code, verifiedHandle }: { code: string; verifiedHandl
         </button>
       </div>
       <p className="mt-3 text-sm text-ivory-300">
-        {dmUrl && "Si el chat se abre vacío, pega el código (ya está copiado) y envíalo. "}
+        {dmUrl && "Si el código no aparece escrito en el chat, mantén pulsado, pega y envía: ya está copiado. "}
         No pedimos correo ni acceso a tu cuenta. Revisamos los mensajes cada cierto tiempo y, hasta entonces, tus
         votos quedan pendientes. No cierres sesión en este móvil o perderás el código.
       </p>
