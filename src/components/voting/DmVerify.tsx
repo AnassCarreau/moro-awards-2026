@@ -1,10 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy } from "lucide-react";
-import { DM_ACCOUNT } from "@/lib/site";
+import { Check, Copy, Send } from "lucide-react";
+import { DM_ACCOUNT, DM_ACCOUNT_ID } from "@/lib/site";
 
-/** Aviso para invitados: su código y a quién mandarlo. */
+async function copy(text: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return false; // el código sigue visible para copiarlo a mano
+  }
+}
+
+/** Aviso para invitados: su código y un botón que abre el chat con la cuenta del evento ya escrito. */
 export function DmVerify({ code, verifiedHandle }: { code: string; verifiedHandle: string | null }) {
   const [copied, setCopied] = useState(false);
 
@@ -19,6 +28,17 @@ export function DmVerify({ code, verifiedHandle }: { code: string; verifiedHandl
     );
 
   const to = DM_ACCOUNT ? `@${DM_ACCOUNT}` : "la cuenta del evento";
+  // Enlace oficial de X: abre el chat (app en el móvil, web en el ordenador) con el texto escrito.
+  const dmUrl = DM_ACCOUNT_ID
+    ? `https://x.com/messages/compose?recipient_id=${DM_ACCOUNT_ID}&text=${encodeURIComponent(code)}`
+    : null;
+  const markCopied = async () => {
+    if (await copy(code)) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
   return (
     <div className="mt-6 rounded-2xl bg-teal-800 p-4 text-ivory-50">
       <p>
@@ -34,23 +54,25 @@ export function DmVerify({ code, verifiedHandle }: { code: string; verifiedHandl
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <code className="rounded-xl bg-velvet-950/70 px-4 py-2 font-mono text-xl tracking-wider text-gold-300">{code}</code>
-        <button
-          className="btn-line min-h-10 px-4 text-sm"
-          onClick={async () => {
-            try {
-              await navigator.clipboard.writeText(code);
-              setCopied(true);
-              setTimeout(() => setCopied(false), 2000);
-            } catch {
-              /* el código sigue visible para copiarlo a mano */
-            }
-          }}
-        >
+        {dmUrl && (
+          <a
+            href={dmUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => void markCopied()} // por si el chat se abre sin el texto: basta con pegar
+            className="btn-gold min-h-10 px-4 text-sm"
+          >
+            <Send className="h-4 w-4" />
+            Enviar por MD
+          </a>
+        )}
+        <button className="btn-line min-h-10 px-4 text-sm" onClick={() => void markCopied()}>
           {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
           {copied ? "Copiado" : "Copiar"}
         </button>
       </div>
       <p className="mt-3 text-sm text-ivory-300">
+        {dmUrl && "Si el chat se abre vacío, pega el código (ya está copiado) y envíalo. "}
         No pedimos correo ni acceso a tu cuenta. Revisamos los mensajes cada cierto tiempo y, hasta entonces, tus
         votos quedan pendientes. No cierres sesión en este móvil o perderás el código.
       </p>
