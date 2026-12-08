@@ -19,13 +19,69 @@ function group(rows: FinalistWithCategory[]): Group[] {
     g.at = Math.max(g.at, new Date(f.revealed_at ?? 0).getTime());
     map.set(f.category_id, g);
   }
-  for (const g of map.values()) g.finalists.sort((a, b) => (a.final_position ?? 9) - (b.final_position ?? 9));
+  for (const g of map.values())
+    g.finalists.sort((a, b) => (a.final_position ?? 9) - (b.final_position ?? 9) || a.display_name.localeCompare(b.display_name));
   return [...map.values()].sort((a, b) => b.at - a.at); // la última revelada, arriba
+}
+
+/** Empate = premio compartido: todos los que tienen el 1º son ganadores. */
+function split(g: Group) {
+  const winners = g.finalists.filter((f) => f.final_position === 1);
+  const rest = g.finalists.filter((f) => f.final_position !== 1);
+  return { winners: winners.length ? winners : g.finalists.slice(0, 1), rest };
+}
+
+const names = (fs: { display_name: string }[]) =>
+  fs.length < 2 ? (fs[0]?.display_name ?? "") : `${fs.slice(0, -1).map((f) => f.display_name).join(", ")} y ${fs[fs.length - 1].display_name}`;
+
+/** Premio compartido: las caras de los ganadores, una al lado de otra. */
+function SharedAmaria({ g, winners, rest }: { g: Group; winners: FinalistWithCategory[]; rest: FinalistWithCategory[] }) {
+  return (
+    <article className="relative overflow-hidden rounded-[28px] bg-velvet-800 px-5 pb-10 pt-8 text-center sm:px-10">
+      <div className="sfifa absolute inset-x-6 top-4" aria-hidden />
+      <h2 className="mt-4 font-display text-3xl font-bold text-ivory-50 sm:text-5xl">{g.category.name}</h2>
+      <p className="mt-3 inline-block rounded-full bg-gold-500 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-velvet-950">
+        Premio compartido
+      </p>
+      <ul className="mx-auto mt-8 flex max-w-3xl flex-wrap items-start justify-center gap-4 animate-rise sm:gap-6 [animation-delay:500ms]">
+        {winners.map((w) => (
+          <li key={w.id} className="flex w-32 flex-col items-center sm:w-44">
+            <FinalistFace finalist={w} className="aspect-[5/6] w-full" />
+            <p className="mt-4 w-full font-display text-xl font-bold text-ivory-50 [overflow-wrap:anywhere] sm:text-2xl">{w.display_name}</p>
+            {w.display_handle && <p className="text-sm text-gold-300">@{w.display_handle}</p>}
+            {w.original_link && (
+              <a href={w.original_link} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 items-center gap-1 text-sm text-gold-300 underline">
+                Ver original <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+      <Rest rest={rest} />
+    </article>
+  );
+}
+
+function Rest({ rest }: { rest: FinalistWithCategory[] }) {
+  if (!rest.length) return null;
+  return (
+    <ol className="mx-auto mt-8 flex max-w-md flex-wrap justify-center gap-6 animate-rise [animation-delay:1400ms]">
+      {rest.map((f) => (
+        <li key={f.id} className="flex w-36 flex-col items-center">
+          <FinalistFace finalist={f} className="h-20 w-16" />
+          <span className="mt-2 text-xs text-gold-400">{f.final_position}º puesto</span>
+          <span className="w-full text-sm text-ivory-100 line-clamp-2">{f.display_name}</span>
+        </li>
+      ))}
+    </ol>
+  );
 }
 
 /** El arco de la amaria: el hilo de oro se cose alrededor del ganador. */
 function Amaria({ g }: { g: Group }) {
-  const [winner, ...rest] = g.finalists;
+  const { winners, rest } = split(g);
+  if (winners.length > 1) return <SharedAmaria g={g} winners={winners} rest={rest} />;
+  const winner = winners[0];
   return (
     <article className="relative overflow-hidden rounded-[28px] bg-velvet-800 px-5 pb-10 pt-8 text-center sm:px-10">
       <div className="sfifa absolute inset-x-6 top-4" aria-hidden />
@@ -67,29 +123,24 @@ function Amaria({ g }: { g: Group }) {
           </a>
         )}
       </div>
-      {rest.length > 0 && (
-        <ol className="mx-auto mt-8 flex max-w-md justify-center gap-6 animate-rise [animation-delay:1400ms]">
-          {rest.map((f) => (
-            <li key={f.id} className="flex w-36 flex-col items-center">
-              <FinalistFace finalist={f} className="h-20 w-16" />
-              <span className="mt-2 text-xs text-gold-400">{f.final_position}º puesto</span>
-              <span className="w-full text-sm text-ivory-100 line-clamp-2">{f.display_name}</span>
-            </li>
-          ))}
-        </ol>
-      )}
+      <Rest rest={rest} />
     </article>
   );
 }
 
 function Row({ g }: { g: Group }) {
-  const [winner, ...rest] = g.finalists;
+  const { winners, rest } = split(g);
   return (
     <article className="flex items-center gap-4 rounded-2xl bg-velvet-800/70 p-4">
-      <FinalistFace finalist={winner} className="h-20 w-16" />
+      <div className="flex shrink-0 -space-x-6">
+        {winners.slice(0, 3).map((w) => (
+          <FinalistFace key={w.id} finalist={w} className="h-20 w-16" />
+        ))}
+      </div>
       <div className="min-w-0">
         <h3 className="font-display text-lg font-bold text-ivory-50">{g.category.name}</h3>
-        <p className="font-semibold text-gold-300 line-clamp-2">{winner.display_name}</p>
+        <p className="font-semibold text-gold-300 line-clamp-2">{names(winners)}</p>
+        {winners.length > 1 && <p className="text-xs font-semibold uppercase tracking-wider text-gold-400">Premio compartido</p>}
         {rest.length > 0 && (
           <p className="text-sm text-ivory-300 line-clamp-2">
             {rest.map((f) => `${f.final_position}º ${f.display_name}`).join(" · ")}

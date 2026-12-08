@@ -51,13 +51,15 @@ export function AdminControls({
       <ul className="mt-4 space-y-3">
         {categories.map((c) => {
           const revealed = c.finalists.some((f) => f.is_revealed);
-          const winner = c.finalists.find((f) => f.final_position === 1);
+          const winners = c.finalists.filter((f) => f.final_position === 1).map((f) => f.display_name);
           return (
             <li key={c.id} className={cn("flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4", revealed ? "bg-teal-800" : "bg-velvet-800")}>
               <div>
                 <p className="font-semibold text-ivory-50">{c.name}</p>
                 <p className="text-sm text-ivory-400">
-                  {revealed ? `Revelada · ganador: ${winner?.display_name}` : `${c.finalists.length} finalistas`}
+                  {revealed ? winners.length > 1
+                    ? `Revelada · empate, premio compartido: ${winners.join(" y ")}`
+                    : `Revelada · ganador: ${winners[0] ?? "—"}` : `${c.finalists.length} finalistas`}
                 </p>
               </div>
               {revealed ? (

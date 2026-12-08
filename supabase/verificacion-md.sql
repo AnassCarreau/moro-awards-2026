@@ -71,7 +71,8 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke execute on function public.valid_votes() from public, anon, authenticated;
 
--- El podio ahora solo cuenta votos válidos, y un finalista sin votos no sube al podio.
+-- El podio solo cuenta votos válidos y un finalista sin votos no sube.
+-- Empate = premio compartido: mismo puesto para los empatados (1, 1, 3...), con rank().
 create or replace function public.reveal_category(p_category_id int)
 returns void language plpgsql security definer set search_path = public as $$
 begin
@@ -80,7 +81,7 @@ begin
   with ranked as (
     select f.id,
            count(vv.vote_id) > 0 as has_votes,
-           row_number() over (order by count(vv.vote_id) desc, f.display_name, f.id) as rn
+           rank() over (order by count(vv.vote_id) desc) as rn
     from finalists f
     left join valid_votes() vv on vv.finalist_id = f.id
     where f.category_id = p_category_id
