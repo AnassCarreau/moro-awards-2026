@@ -1,4 +1,4 @@
-﻿import type { EventConfig, EventPhase } from "@/types/database";
+import type { EventConfig, EventPhase } from "@/types/database";
 
 export interface PhaseInfo {
   phase: EventPhase;
