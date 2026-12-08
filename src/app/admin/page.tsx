@@ -4,6 +4,7 @@ import { getPhaseInfo, getUser } from "@/lib/data";
 import { Notice } from "@/components/world/Notice";
 import { LoginWithX } from "@/components/layout/AuthButton";
 import { AdminControls } from "./AdminControls";
+import { DmAdmin, type VoteStats } from "./DmAdmin";
 import type { Category, Finalist } from "@/types/database";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false } };
@@ -21,15 +22,19 @@ export default async function AdminPage() {
   const { data: isAdmin } = await supabase.rpc("is_admin");
   if (!isAdmin) return <Notice title="Sin acceso" text="Esta cuenta no es admin. Añade tu usuario a la tabla admins (ver README)." />;
 
-  const [phaseInfo, { data }] = await Promise.all([
+  const [phaseInfo, { data }, { data: stats }] = await Promise.all([
     getPhaseInfo(),
     supabase.from("categories").select("*, finalists(*)").order("display_order"),
+    supabase.rpc("vote_stats"),
   ]);
 
   return (
-    <AdminControls
-      phase={phaseInfo?.phase ?? null}
-      categories={(data ?? []) as (Category & { finalists: Finalist[] })[]}
-    />
+    <>
+      <AdminControls
+        phase={phaseInfo?.phase ?? null}
+        categories={(data ?? []) as (Category & { finalists: Finalist[] })[]}
+      />
+      <DmAdmin stats={(stats as VoteStats | null) ?? null} />
+    </>
   );
 }

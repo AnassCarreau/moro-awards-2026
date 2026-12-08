@@ -3,12 +3,22 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { getPhaseInfo, getUser } from "@/lib/data";
 import { CategoryBallot } from "@/components/voting/CategoryBallot";
-import { LoginWithX } from "@/components/layout/AuthButton";
+import { LoginAsGuest, LoginWithX } from "@/components/layout/AuthButton";
+import { DmVerify } from "@/components/voting/DmVerify";
 import { Aakad } from "@/components/world/Aakad";
 import { Notice } from "@/components/world/Notice";
 import type { Category, Finalist } from "@/types/database";
 
 export const metadata: Metadata = { title: "Votar" };
+
+type Supabase = Awaited<ReturnType<typeof createClient>>;
+
+async function getDmStatus(supabase: Supabase) {
+  const { data: code, error } = await supabase.rpc("my_dm_code");
+  if (error || !code) return null;
+  const { data } = await supabase.from("dm_codes").select("verified_handle").maybeSingle();
+  return { code: code as string, verifiedHandle: (data?.verified_handle as string | null) ?? null };
+}
 
 export default async function VotarPage() {
   const [phaseInfo, user] = await Promise.all([getPhaseInfo(), getUser()]);
@@ -24,13 +34,15 @@ export default async function VotarPage() {
     );
 
   const supabase = await createClient();
-  const [{ data: categories }, { data: votes }] = await Promise.all([
+  const guest = !!user?.is_anonymous;
+  const [{ data: categories }, { data: votes }, dm] = await Promise.all([
     supabase
       .from("categories")
       .select("*, finalists(*)")
       .order("display_order")
       .order("display_name", { referencedTable: "finalists" }),
     user ? supabase.from("votes").select("category_id, finalist_id") : Promise.resolve({ data: [] }),
+    guest ? getDmStatus(supabase) : Promise.resolve(null),
   ]);
 
   const list = ((categories ?? []) as (Category & { finalists: Finalist[] })[]).filter((c) => c.finalists.length);
@@ -45,13 +57,23 @@ export default async function VotarPage() {
       </p>
 
       {user ? (
-        <p className="mt-6 text-ivory-300">
-          Has votado en <strong className="text-gold-300">{votedBy.size}</strong> de {list.length} categorías.
-        </p>
+        <>
+          {dm && <DmVerify code={dm.code} verifiedHandle={dm.verifiedHandle} />}
+          <p className="mt-6 text-ivory-300">
+            Has votado en <strong className="text-gold-300">{votedBy.size}</strong> de {list.length} categorías.
+          </p>
+        </>
       ) : (
-        <div className="sticky top-[4.75rem] z-30 mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-teal-800 p-4">
-          <p className="text-ivory-50">Para votar necesitas entrar con tu cuenta de X.</p>
-          <LoginWithX label="Entrar con X" />
+        <div className="sticky top-[4.75rem] z-30 mt-6 rounded-2xl bg-teal-800 p-4">
+          <p className="text-ivory-50">Para votar, elige cómo demostrar que eres tú:</p>
+          <div className="mt-3 flex flex-wrap items-start gap-3">
+            <LoginAsGuest label="Con un código por MD" className="btn-gold" />
+            <LoginWithX label="Entrar con X (más rápido)" className="btn-line" />
+          </div>
+          <p className="mt-3 text-sm text-ivory-300">
+            Con el código no autorizas ninguna app ni das tu correo. Si entras con X, X puede avisarte de que la app
+            es nueva: solo lee tu perfil público y no publica nada.
+          </p>
         </div>
       )}
 

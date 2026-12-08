@@ -28,6 +28,8 @@ Van solas por fechas (`event_config`) y puedes forzarlas desde `/admin`. `result
    ```
 7. **Categorías y finalistas:** cárgalos desde Table Editor (`categories`, luego `finalists`) o con SQL (hay un ejemplo al final de `schema.sql`). `display_handle` es el @ sin arroba; `avatar_url` es opcional y sustituye al avatar automático.
 
+8. **Votar con código por MD (sin "Entrar con X"):** SQL Editor → pega `supabase/verificacion-md.sql` → Run. En Authentication → Sign In / Providers activa *Allow anonymous sign-ins*. En Vercel añade `NEXT_PUBLIC_DM_ACCOUNT` con el @ (sin arroba) de la cuenta que recibe los códigos. Los invitados votan con una sesión anónima y un código `MORO-XXXXXXXX`; pega en `/admin` las líneas `@remitente código` de los MD recibidos para validarlos. Solo cuentan votos de X o de invitados verificados, uno por @ y categoría (gana el de X).
+
 **Antes de anunciarlo:** prueba el login desde dentro de la app de X en iOS y en Android (el navegador interno a veces pierde la cookie del login; si pasa, la web muestra cómo abrirla en Safari/Chrome).
 
 ## Durante la gala
@@ -53,4 +55,7 @@ Test de la base de datos (necesita Docker):
 docker run -d --name moropg -e POSTGRES_PASSWORD=x postgres:16-alpine
 docker cp supabase/test/auth-stub.sql moropg:/s.sql; docker cp supabase/schema.sql moropg:/schema.sql; docker cp supabase/test/rls.sql moropg:/t.sql
 docker exec moropg sh -c 'psql -U postgres -q -f /s.sql && psql -U postgres -q -f /schema.sql && psql -U postgres -f /t.sql'
+# verificación por MD (después de lo anterior)
+docker cp supabase/verificacion-md.sql moropg:/md.sql; docker cp supabase/test/dm.sql moropg:/dm.sql
+docker exec moropg sh -c 'psql -U postgres -q -f /md.sql && psql -U postgres -f /dm.sql'
 ```

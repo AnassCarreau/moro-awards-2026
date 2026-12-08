@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { LogOut } from "lucide-react";
+import { LogOut, MessageSquare } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { XLogo } from "@/components/world/XLogo";
 
-type U = { handle: string | null; avatar: string | null } | null;
+type U = { handle: string | null; avatar: string | null; guest?: boolean } | null;
 
 export function signInWithX(next = window.location.pathname) {
   return createClient().auth.signInWithOAuth({
@@ -33,6 +33,37 @@ export function LoginWithX({ label = "Entrar con X", className = "btn-gold" }: {
   );
 }
 
+/** Sesión de invitado (anónima): sin X ni correo. Los votos cuentan al verificar el código por MD. */
+export function LoginAsGuest({ label = "Votar con código por MD", className = "btn-line", next = "/votar" }: { label?: string; className?: string; next?: string }) {
+  const router = useRouter();
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  return (
+    <span className="inline-flex flex-col items-start gap-1">
+      <button
+        className={className}
+        disabled={pending}
+        onClick={async () => {
+          setPending(true);
+          setError(null);
+          const { error } = await createClient().auth.signInAnonymously();
+          if (error) {
+            setPending(false);
+            setError("No se pudo empezar. Inténtalo otra vez en un momento.");
+            return;
+          }
+          router.push(next);
+          router.refresh();
+        }}
+      >
+        <MessageSquare className="h-4 w-4" />
+        {pending ? "Preparando…" : label}
+      </button>
+      {error && <span role="alert" className="text-sm text-rose-400">{error}</span>}
+    </span>
+  );
+}
+
 export function AuthButton({ user }: { user: U }) {
   const router = useRouter();
   if (!user) return <LoginWithX label="Entrar" className="btn-gold min-h-10 shrink-0 px-4 text-sm" />;
@@ -43,10 +74,15 @@ export function AuthButton({ user }: { user: U }) {
         <img src={user.avatar} alt="" className="h-9 w-9 rounded-full ring-1 ring-gold-500/60" />
       ) : null}
       <span className="hidden max-w-[9rem] truncate text-sm text-ivory-300 sm:block">
-        {user.handle ? `@${user.handle}` : "Conectado"}
+        {user.guest ? "Invitado" : user.handle ? `@${user.handle}` : "Conectado"}
       </span>
       <button
         onClick={async () => {
+          if (
+            user.guest &&
+            !confirm("Si sales, en este móvil ya no podrás seguir votando con este código. ¿Salir igualmente?")
+          )
+            return;
           await createClient().auth.signOut();
           router.refresh();
         }}

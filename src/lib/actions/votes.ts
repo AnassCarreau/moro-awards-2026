@@ -38,6 +38,36 @@ async function adminRpc(fn: string, args: Record<string, unknown>) {
   return { success: true };
 }
 
+/** Extrae pares "@remitente código" de texto pegado (una línea por mensaje). */
+export async function verifyDmCodes(text: string) {
+  const rows: { handle: string; code: string }[] = [];
+  for (const line of text.split(/\r?\n/)) {
+    const code = line.match(/MORO-[0-9A-F]{8}/i)?.[0];
+    if (!code) continue;
+    const rest = line.replace(code, " ");
+    const handle = rest.match(/@([A-Za-z0-9_]{1,15})\b/)?.[1] ?? rest.match(/\b([A-Za-z0-9_]{1,15})\b/)?.[1];
+    if (handle) rows.push({ handle, code: code.toUpperCase() });
+  }
+  if (!rows.length) return { error: "No encontré ninguna línea con un @ y un código MORO-XXXXXXXX." };
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("verify_dm_codes", { p_rows: rows });
+  if (error) {
+    console.error("verify_dm_codes", error);
+    return { error: error.message };
+  }
+  revalidatePath("/admin");
+  return { success: true, result: data as DmVerifyResult };
+}
+
+export type DmVerifyResult = {
+  validados: number;
+  ya_estaban: number;
+  desconocidos: number;
+  de_otro: number;
+  problemas: { handle: string; code: string; motivo: string }[];
+};
+
 export async function revealCategory(categoryId: number) {
   return adminRpc("reveal_category", { p_category_id: categoryId });
 }

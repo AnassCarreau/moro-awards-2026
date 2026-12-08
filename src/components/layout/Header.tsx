@@ -21,6 +21,7 @@ export async function Header() {
               ? {
                   handle: meta.user_name ?? meta.preferred_username ?? meta.name ?? null,
                   avatar: meta.avatar_url ?? meta.picture ?? null,
+                  guest: !!user.is_anonymous,
                 }
               : null
           }

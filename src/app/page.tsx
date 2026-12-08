@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getPhaseInfo, getUser } from "@/lib/data";
 import { Countdown } from "@/components/world/Countdown";
-import { LoginWithX } from "@/components/layout/AuthButton";
+import { LoginAsGuest, LoginWithX } from "@/components/layout/AuthButton";
 import { EDITION } from "@/lib/site";
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
@@ -60,7 +60,10 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                       Ir a votar
                     </Link>
                   ) : (
-                    <LoginWithX label="Votar con X" className="btn-gold px-8 text-lg" />
+                    <>
+                      <LoginAsGuest label="Votar con código por MD" className="btn-gold px-8 text-lg" />
+                      <LoginWithX label="Votar con X" className="btn-line" />
+                    </>
                   ))}
                 {(phaseInfo.phase === "gala" || phaseInfo.phase === "results") && (
                   <Link href="/gala" className="btn-gold px-8 text-lg">
@@ -86,7 +89,10 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         <h2 className="font-display text-3xl font-bold text-ivory-50 sm:text-4xl">Cómo va esto</h2>
         <ul className="mt-6 space-y-5 text-lg text-ivory-300">
           {[
-            ["Entras con tu cuenta de X.", "Nada de emails ni formularios: una cuenta, un voto por categoría."],
+            [
+              "Demuestras que eres tú.",
+              "Mandando un código por MD a la cuenta del evento, o entrando con X. Sin correo: una cuenta, un voto por categoría.",
+            ],
             ["Votas en las categorías que quieras.", "No hace falta votar en todas. El voto es definitivo."],
             ["La noche de la gala salen los ganadores.", "Uno a uno y en directo, mientras lo comentamos en el Space."],
           ].map(([a, b]) => (
