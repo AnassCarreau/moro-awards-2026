@@ -54,6 +54,7 @@ export function CategoryBallot({ category, finalists, votedFor, canVote }: Props
                 <button
                   role="radio"
                   aria-checked={isSelected || isVoted}
+                  aria-label={f.display_handle ? `${f.display_name} (@${f.display_handle})` : f.display_name}
                   disabled={locked}
                   onClick={() => {
                     setSelected(f.id);
