@@ -1,4 +1,4 @@
-"use server";
+﻿"use server";
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
@@ -8,7 +8,7 @@ import type { EventPhase } from "@/types/database";
 export async function createVote(finalistId: string, categoryId: number) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return { error: "Entra con tu cuenta de X para votar." };
+  if (!user) return { error: "Entra con X o con un código para votar." };
 
   const { error } = await supabase
     .from("votes")

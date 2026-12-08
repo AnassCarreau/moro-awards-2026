@@ -1,4 +1,4 @@
-import type { EventConfig, EventPhase } from "@/types/database";
+﻿import type { EventConfig, EventPhase } from "@/types/database";
 
 export interface PhaseInfo {
   phase: EventPhase;
@@ -21,7 +21,7 @@ export function calculatePhase(config: EventConfig, now = new Date()): PhaseInfo
   const copy: Record<EventPhase, Omit<PhaseInfo, "phase">> = {
     soon: {
       label: "La votación abre en",
-      description: "Prepara tus favoritos. Se vota con tu cuenta de X.",
+      description: "Prepara tus favoritos. Se vota con X o con un código por MD.",
       targetDate: config.voting_start,
     },
     voting: {
