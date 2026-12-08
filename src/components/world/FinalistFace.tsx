@@ -9,7 +9,7 @@ export function FinalistFace({ finalist, className }: { finalist: Finalist; clas
   const [broken, setBroken] = useState(false);
   const src = avatarFor(finalist);
   return (
-    <div className={cn("arch thread relative flex shrink-0 items-center justify-center overflow-hidden bg-teal-800", className)}>
+    <div className={cn("arch relative flex shrink-0 items-center justify-center overflow-hidden bg-teal-800", className)}>
       {src && !broken ? (
         <img
           src={src}
@@ -17,12 +17,14 @@ export function FinalistFace({ finalist, className }: { finalist: Finalist; clas
           loading="lazy"
           // un error antes de hidratar no dispara onError: se comprueba al montar
           ref={(img) => { if (img?.complete && img.naturalWidth === 0) setBroken(true); }}
-          onError={() => setBroken(true)} className="absolute inset-0 h-full w-full object-cover" />
+          onError={() => setBroken(true)} className="arch absolute inset-0 h-full w-full object-cover" />
       ) : (
         <span className="font-display text-xl text-gold-300">
           {finalist.display_name.slice(0, 2).toUpperCase()}
         </span>
       )}
+      {/* el hilo de oro va encima de la foto (si no, la imagen lo tapa y se ve cuadrada) */}
+      <span className="arch thread pointer-events-none absolute inset-0" aria-hidden />
     </div>
   );
 }

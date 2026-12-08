@@ -7,14 +7,14 @@ const sections: [string, React.ReactNode][] = [
   [
     "Qué es esto",
     <>
-      {SITE_NAME} {EDITION} es una votación entre la comunidad de MoroTwitter. Entras con tu cuenta de X, votas a
-      tus finalistas favoritos y, el día de la gala, se revelan los ganadores en directo.
+      {SITE_NAME} {EDITION} es una votación entre la comunidad de MoroTwitter. Entras con tu cuenta de X (o con
+      un código que mandas por MD a la cuenta del evento), votas a tus finalistas favoritos y, el día de la gala, se revelan los ganadores en directo.
     </>,
   ],
   [
     "Cómo se vota",
     <>
-      Cada cuenta de X puede votar una vez por categoría, solo mientras la votación está abierta. Una vez emitido,
+      Cada cuenta de X puede votar una vez por categoría (si votas por las dos vías, cuenta el voto hecho con X), solo mientras la votación está abierta. Una vez emitido,
       el voto no se puede cambiar desde la web.
     </>,
   ],

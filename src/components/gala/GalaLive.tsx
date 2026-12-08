@@ -127,7 +127,7 @@ export function GalaLive({ initial, live }: { initial: FinalistWithCategory[]; l
             )}
           </h1>
           <p className="mt-2 text-ivory-300" aria-live="polite">
-            {live ? `${groups.length} categorías reveladas · se actualiza solo` : `${SITE_NAME} ${EDITION}`}
+            {live ? `${groups.length} ${groups.length === 1 ? "categoría revelada" : "categorías reveladas"} · se actualiza solo` : `${SITE_NAME} ${EDITION}`}
           </p>
         </div>
         {live && (

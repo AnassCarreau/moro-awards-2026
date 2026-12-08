@@ -61,7 +61,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                     </Link>
                   ) : (
                     <>
-                      <LoginAsGuest label="Votar con código por MD" className="btn-gold px-8 text-lg" />
+                      <LoginAsGuest label="Votar con código" className="btn-gold px-8 text-lg" />
                       <LoginWithX label="Votar con X" className="btn-line" />
                     </>
                   ))}

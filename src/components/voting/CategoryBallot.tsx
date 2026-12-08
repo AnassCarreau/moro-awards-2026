@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { ExternalLink } from "lucide-react";
 import { createVote } from "@/lib/actions/votes";
 import { Aakad } from "@/components/world/Aakad";
@@ -20,6 +21,7 @@ export function CategoryBallot({ category, finalists, votedFor, canVote }: Props
   const [selected, setSelected] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
+  const router = useRouter();
   const locked = !!voted || !canVote;
   const choice = finalists.find((f) => f.id === selected);
 
@@ -91,7 +93,10 @@ export function CategoryBallot({ category, finalists, votedFor, canVote }: Props
                 if (!choice) return;
                 const res = await createVote(choice.id, category.id);
                 if (res.error) setError(res.error);
-                else setVoted(choice.id);
+                else {
+                  setVoted(choice.id);
+                  router.refresh(); // actualiza el contador "Has votado en X de N"
+                }
               })
             }
           >

@@ -65,7 +65,6 @@ export function LoginAsGuest({ label = "Votar con código por MD", className = "
 }
 
 export function AuthButton({ user }: { user: U }) {
-  const router = useRouter();
   if (!user) return <LoginWithX label="Entrar" className="btn-gold min-h-10 shrink-0 px-4 text-sm" />;
 
   return (
@@ -84,7 +83,8 @@ export function AuthButton({ user }: { user: U }) {
           )
             return;
           await createClient().auth.signOut();
-          router.refresh();
+          // recarga completa: con solo refresh() la cabecera seguía mostrando la sesión
+          window.location.reload();
         }}
         className="grid h-11 w-11 place-items-center rounded-full text-ivory-400 hover:text-rose-400"
         aria-label="Cerrar sesión"

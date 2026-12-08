@@ -8,7 +8,8 @@ const sections: [string, React.ReactNode][] = [
     "Qué datos usamos",
     <>
       Al entrar con X recibimos de X tu identificador de cuenta, tu @, tu nombre visible y tu foto de perfil. No
-      pedimos contraseña (el login lo hace X) ni publicamos nada en tu nombre.
+      pedimos contraseña (el login lo hace X) ni publicamos nada en tu nombre. Si votas con código, no recibimos
+      nada de X: solo guardamos el código y, al validarlo, el @ desde el que nos lo mandaste por MD.
     </>,
   ],
   [

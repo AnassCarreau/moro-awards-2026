@@ -28,8 +28,11 @@ export default async function VotarPage() {
     return <Notice title="Aún no se vota" text="La votación todavía no ha abierto. Vuelve cuando empiece la cuenta atrás." />;
   if (phaseInfo.phase !== "voting")
     return (
-      <Notice title="Votación cerrada" text="Gracias por votar. Los ganadores se revelan en la gala.">
-        <Link href="/gala" className="btn-gold">Ir a la gala</Link>
+      <Notice
+        title="Votación cerrada"
+        text={phaseInfo.phase === "results" ? "Gracias por votar. Ya tenemos ganadores." : "Gracias por votar. Los ganadores se revelan en la gala."}
+      >
+        <Link href="/gala" className="btn-gold">{phaseInfo.phase === "results" ? "Ver los ganadores" : "Ir a la gala"}</Link>
       </Notice>
     );
 
