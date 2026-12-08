@@ -20,7 +20,12 @@ export default async function AdminPage() {
 
   const supabase = await createClient();
   const { data: isAdmin } = await supabase.rpc("is_admin");
-  if (!isAdmin) return <Notice title="Sin acceso" text="Esta cuenta no es admin. Añade tu usuario a la tabla admins (ver README)." />;
+  if (!isAdmin)
+    return (
+      <Notice title="Sin acceso" text="Esta cuenta no es admin. Entra con tu X de organizador o añade tu usuario a la tabla admins (ver README).">
+        <LoginWithX />
+      </Notice>
+    );
 
   const [phaseInfo, { data }, { data: stats }] = await Promise.all([
     getPhaseInfo(),
