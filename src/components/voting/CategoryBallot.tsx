@@ -63,7 +63,7 @@ export function CategoryBallot({ category, finalists, votedFor, canVote }: Props
                   className="block w-full min-w-0 text-left after:absolute after:inset-0 after:rounded-2xl disabled:cursor-default"
                 >
                   <span className="block font-semibold text-ivory-50 [overflow-wrap:anywhere] line-clamp-2">{f.display_name}</span>
-                  {f.display_handle && <span className="block text-sm text-gold-300">{handlesLabel(f)}</span>}
+                  {f.display_handle && handlesLabel(f) !== f.display_name && <span className="block text-sm text-gold-300">{handlesLabel(f)}</span>}
                 </button>
                 {f.display_description && <p className="mt-1 line-clamp-3 text-sm text-ivory-300">{f.display_description}</p>}
               </div>

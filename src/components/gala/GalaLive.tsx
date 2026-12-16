@@ -48,7 +48,7 @@ function SharedAmaria({ g, winners, rest }: { g: Group; winners: FinalistWithCat
           <li key={w.id} className="flex w-32 flex-col items-center sm:w-44">
             <FinalistFace finalist={w} className="aspect-[5/6] w-full" />
             <p className="mt-4 w-full font-display text-xl font-bold text-ivory-50 [overflow-wrap:anywhere] sm:text-2xl">{w.display_name}</p>
-            {w.display_handle && <p className="text-sm text-gold-300">{handlesLabel(w)}</p>}
+            {w.display_handle && handlesLabel(w) !== w.display_name && <p className="text-sm text-gold-300">{handlesLabel(w)}</p>}
             {w.original_link && (
               <a href={w.original_link} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 items-center gap-1 text-sm text-gold-300 underline">
                 Ver original <ExternalLink className="h-3.5 w-3.5" />
@@ -115,7 +115,7 @@ function Amaria({ g }: { g: Group }) {
       </div>
       <div className="animate-rise [animation-delay:1100ms]">
         <p className="mt-6 font-display text-3xl font-bold text-ivory-50 sm:text-4xl">{winner.display_name}</p>
-        {winner.display_handle && <p className="text-gold-300">{handlesLabel(winner)}</p>}
+        {winner.display_handle && handlesLabel(winner) !== winner.display_name && <p className="text-gold-300">{handlesLabel(winner)}</p>}
         {winner.display_description && <p className="mx-auto mt-3 max-w-md text-ivory-300">{winner.display_description}</p>}
         {winner.original_link && (
           <a href={winner.original_link} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-2 text-gold-300 underline">
