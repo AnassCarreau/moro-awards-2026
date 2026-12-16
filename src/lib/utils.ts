@@ -28,7 +28,7 @@ export function handlesLabel(f: { display_handle: string | null }): string {
 }
 
 export function avatarForHandle(handle: string) {
-  return `https://unavatar.io/x/${encodeURIComponent(handle)}?fallback=false`;
+  return `/avatar/${encodeURIComponent(handle)}`; // ver src/app/avatar/[handle]/route.ts
 }
 
 export function avatarFor(f: { avatar_url: string | null; display_handle: string | null }) {

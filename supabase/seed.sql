@@ -89,13 +89,13 @@ from (values
 
   ('shipeo', '@Therimix77 y @enzzoenzzoenzzo', 'Therimix77,enzzoenzzoenzzo'),
   ('shipeo', '@mmdun26 y @chaymaeboulmame', 'mmdun26,chaymaeboulmame'),
-  ('shipeo', '@noexiste y @x2hxj', 'noexiste,x2hxj'),
+  ('shipeo', '@unusuario____ y @x2hxj', 'unusuario____,x2hxj'),
   ('shipeo', '@hibamatamoros y @drMoruX', 'hibamatamoros,drMoruX'),
 
-  ('grupito', 'Grupito 1', 's444riii,lmeghbouna,tfu3likk,andlusianvelvet,m3l3nd1m43rt0s'),
-  ('grupito', 'Grupito 2', 'meloncin7,mamak1494,Waaaliiidddd,drMoruX,itsyass,serpengato,ashofazya'),
-  ('grupito', 'Grupito 3', 'rwinaaspaw,Adamo280,ReyMokstar,Pepsiycoca,nasroabassi'),
-  ('grupito', 'Grupito 4', 'noisma9,anasslaflare,2yac1n3oum'),
+  ('grupito', 'Las Arias', 's444riii,lmeghbouna,tfu3likk,andlusianvelvet,m3l3nd1m43rt0s'),
+  ('grupito', 'Yiyas', 'meloncin7,mamak1494,Waaaliiidddd,drMoruX,_ittsyaass_,serpengato,ashofazya'),
+  ('grupito', 'Drari', 'rwinaaspaw,Adamo280,ReyMokstar,Pepsiycoca,nasroabassi'),
+  ('grupito', 'Joseadores', 'noisma9,anasslaflare,2yac1n3oum'),
 
   ('duo-dinamico', '@birkinbadd1e y @ideimane2', 'birkinbadd1e,ideimane2'),
   ('duo-dinamico', '@lelameryama y @Sxkaynaaa', 'lelameryama,Sxkaynaaa'),
@@ -118,7 +118,7 @@ from (values
   ('revelacion', '@kittygirl226', 'kittygirl226'),
 
   ('mejor-tuitero', '@simo13052', 'simo13052'),
-  ('mejor-tuitero', '@itsyass', 'itsyass'),
+  ('mejor-tuitero', '@_ittsyaass_', '_ittsyaass_'),
   ('mejor-tuitero', '@drMoruX', 'drMoruX'),
   ('mejor-tuitero', '@djazayerea', 'djazayerea')
 ) as v(slug, name, handles)
