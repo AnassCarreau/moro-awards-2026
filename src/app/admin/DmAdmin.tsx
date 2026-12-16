@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { verifyDmCodes, type DmVerifyResult } from "@/lib/actions/votes";
+import { anonymizeVotes, verifyDmCodes, type DmVerifyResult } from "@/lib/actions/votes";
 
 export type VoteStats = {
   votantes_x: number;
@@ -10,6 +10,7 @@ export type VoteStats = {
   invitados_pendientes: number;
   votos_totales: number;
   votos_validos: number;
+  anonimizado: string | null;
   por_categoria: Record<string, number>;
 };
 
@@ -111,6 +112,53 @@ export function DmAdmin({ stats }: { stats: VoteStats | null }) {
           </div>
         )}
       </div>
+
+      <AnonymizeBox anonymizedAt={stats?.anonimizado ?? null} />
     </div>
+  );
+}
+
+function AnonymizeBox({ anonymizedAt }: { anonymizedAt: string | null }) {
+  const router = useRouter();
+  const [pending, start] = useTransition();
+  const [msg, setMsg] = useState<string | null>(null);
+
+  return (
+    <section className="mt-12 rounded-2xl bg-velvet-800 p-5">
+      <h3 className="font-display text-2xl font-bold text-ivory-50">Anonimizar votos</h3>
+      {anonymizedAt ? (
+        <p className="mt-2 text-ivory-300">
+          Hecho el {new Date(anonymizedAt).toLocaleString("es-ES")}. Ya no existe ningún registro de quién votó qué; la gala usa
+          los recuentos guardados.
+        </p>
+      ) : (
+        <>
+          <p className="mt-2 text-ivory-300">
+            Úsalo con la votación cerrada y <strong>después de validar los últimos MD</strong>. Guarda solo cuántos votos válidos
+            tiene cada finalista y borra para siempre qué cuenta votó a quién y los códigos con su @.{" "}
+            <strong className="text-rose-400">No se puede deshacer</strong>: después ya no se pueden validar más códigos.
+          </p>
+          <button
+            className="btn-line mt-3"
+            disabled={pending}
+            onClick={() => {
+              if (!confirm("¿Anonimizar? Se borra para siempre quién votó qué y no se podrán validar más códigos.")) return;
+              if (prompt('Escribe ANONIMIZAR para confirmar') !== "ANONIMIZAR") return;
+              start(async () => {
+                const r = await anonymizeVotes();
+                if (r.error) setMsg(`Error: ${r.error}`);
+                else {
+                  setMsg(`Hecho: ${r.result?.votos_validos_guardados} votos válidos guardados, ${r.result?.votos_borrados} votos y ${r.result?.codigos_borrados} códigos borrados.`);
+                  router.refresh();
+                }
+              });
+            }}
+          >
+            {pending ? "Anonimizando…" : "Anonimizar votos"}
+          </button>
+        </>
+      )}
+      <p aria-live="polite" className="mt-3 text-sm text-gold-300">{msg}</p>
+    </section>
   );
 }

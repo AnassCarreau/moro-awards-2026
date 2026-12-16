@@ -68,6 +68,18 @@ export type DmVerifyResult = {
   problemas: { handle: string; code: string; motivo: string }[];
 };
 
+/** Guarda solo los recuentos y borra para siempre quién votó qué. Irreversible. */
+export async function anonymizeVotes() {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("anonymize_votes");
+  if (error) {
+    console.error("anonymize_votes", error);
+    return { error: error.message };
+  }
+  revalidatePath("/admin");
+  return { success: true, result: data as { votos_validos_guardados: number; votos_borrados: number; codigos_borrados: number } };
+}
+
 export async function revealCategory(categoryId: number) {
   return adminRpc("reveal_category", { p_category_id: categoryId });
 }

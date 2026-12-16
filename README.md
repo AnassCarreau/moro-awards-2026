@@ -30,6 +30,8 @@ Van solas por fechas (`event_config`) y puedes forzarlas desde `/admin`. `result
 
 8. **Votar con código por MD (sin "Entrar con X"):** SQL Editor → pega `supabase/verificacion-md.sql` → Run. En Authentication → Sign In / Providers activa *Allow anonymous sign-ins*. En Vercel añade `NEXT_PUBLIC_DM_ACCOUNT` con el @ (sin arroba) de la cuenta que recibe los códigos. Los invitados votan con una sesión anónima y un código `MORO-XXXXXXXX`; pega en `/admin` las líneas `@remitente código` de los MD recibidos para validarlos. Solo cuentan votos de X o de invitados verificados, uno por @ y categoría (gana el de X).
 
+9. **Anonimizar al cerrar:** SQL Editor → pega `supabase/anonimizar.sql` → Run. Con la votación cerrada y los últimos MD validados, `/admin` → "Anonimizar votos" guarda solo el recuento por finalista y borra para siempre quién votó qué (y los códigos). La gala revela con esos recuentos. Irreversible.
+
 **Antes de anunciarlo:** prueba el login desde dentro de la app de X en iOS y en Android (el navegador interno a veces pierde la cookie del login; si pasa, la web muestra cómo abrirla en Safari/Chrome).
 
 ## Durante la gala
