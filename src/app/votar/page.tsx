@@ -58,6 +58,9 @@ export default async function VotarPage() {
       <p className="mt-3 max-w-2xl text-lg text-ivory-300">
         Elige a tu favorito en las categorías que quieras. Un voto por categoría, y es definitivo.
       </p>
+      <p className="mt-2 max-w-2xl text-ivory-300">
+        Tu voto es secreto: nadie ve a quién votas, solo se publican los resultados en la gala.
+      </p>
 
       {user ? (
         <>
@@ -74,8 +77,9 @@ export default async function VotarPage() {
             <LoginWithX label="Entrar con X (más rápido)" className="btn-line" />
           </div>
           <p className="mt-3 text-sm text-ivory-300">
-            Con el código no autorizas ninguna app ni das tu correo. Si entras con X, X puede avisarte de que la app
-            es nueva: solo lee tu perfil público y no publica nada.
+            Con el código no autorizas ninguna app ni das tu correo. Si entras con X, puede salirte un aviso en rojo
+            de «desarrollador no verificado» porque la app es nueva: la web solo usa tu @ y tu foto, y no publica
+            nada. Si no te fías, vota con el código.
           </p>
         </div>
       )}
