@@ -6,7 +6,7 @@ import { ExternalLink } from "lucide-react";
 import { createVote } from "@/lib/actions/votes";
 import { Aakad } from "@/components/world/Aakad";
 import { FinalistFace } from "@/components/world/FinalistFace";
-import { cn } from "@/lib/utils";
+import { cn, handlesLabel } from "@/lib/utils";
 import type { Category, Finalist } from "@/types/database";
 
 interface Props {
@@ -54,7 +54,7 @@ export function CategoryBallot({ category, finalists, votedFor, canVote }: Props
                 <button
                   role="radio"
                   aria-checked={isSelected || isVoted}
-                  aria-label={f.display_handle ? `${f.display_name} (@${f.display_handle})` : f.display_name}
+                  aria-label={f.display_handle ? `${f.display_name} (${handlesLabel(f)})` : f.display_name}
                   disabled={locked}
                   onClick={() => {
                     setSelected(f.id);
@@ -63,7 +63,7 @@ export function CategoryBallot({ category, finalists, votedFor, canVote }: Props
                   className="block w-full min-w-0 text-left after:absolute after:inset-0 after:rounded-2xl disabled:cursor-default"
                 >
                   <span className="block font-semibold text-ivory-50 [overflow-wrap:anywhere] line-clamp-2">{f.display_name}</span>
-                  {f.display_handle && <span className="block text-sm text-gold-300">@{f.display_handle}</span>}
+                  {f.display_handle && <span className="block text-sm text-gold-300">{handlesLabel(f)}</span>}
                 </button>
                 {f.display_description && <p className="mt-1 line-clamp-3 text-sm text-ivory-300">{f.display_description}</p>}
               </div>

@@ -16,8 +16,23 @@ export function getTimeRemaining(targetDate: Date) {
   };
 }
 
+/** display_handle puede traer varios @ separados por coma (parejas y grupos). */
+export function handlesOf(f: { display_handle: string | null }): string[] {
+  return (f.display_handle ?? "").split(/[,\s]+/).map((h) => h.replace(/^@/, "")).filter(Boolean);
+}
+
+/** "@a", "@a y @b" o "@a, @b y @c". */
+export function handlesLabel(f: { display_handle: string | null }): string {
+  const h = handlesOf(f).map((x) => `@${x}`);
+  return h.length > 1 ? `${h.slice(0, -1).join(", ")} y ${h[h.length - 1]}` : h[0] ?? "";
+}
+
+export function avatarForHandle(handle: string) {
+  return `https://unavatar.io/x/${encodeURIComponent(handle)}?fallback=false`;
+}
+
 export function avatarFor(f: { avatar_url: string | null; display_handle: string | null }) {
   if (f.avatar_url) return f.avatar_url;
-  if (f.display_handle) return `https://unavatar.io/x/${encodeURIComponent(f.display_handle)}?fallback=false`;
-  return null;
+  const [first] = handlesOf(f);
+  return first ? avatarForHandle(first) : null;
 }

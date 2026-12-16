@@ -42,7 +42,7 @@ export default async function VotarPage() {
     supabase
       .from("categories")
       .select("*, finalists(*)")
-      .order("display_order")
+      .order("display_order", { ascending: false }) // se vota de la última a la primera; la gala revela en orden normal
       .order("display_name", { referencedTable: "finalists" }),
     user ? supabase.from("votes").select("category_id, finalist_id") : Promise.resolve({ data: [] }),
     guest ? getDmStatus(supabase) : Promise.resolve(null),
